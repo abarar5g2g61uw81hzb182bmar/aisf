@@ -10,8 +10,8 @@
   --color-primary: #d50000;
   --color-deep: #a90000;
   --color-paper: #f7f4f1;
-  --font-sans: "Noto Sans", "Noto Sans Odia", system-ui, sans-serif;
-  --font-odia: "Noto Sans Odia", "Noto Sans", system-ui, sans-serif;
+  --font-sans: "Noto Sans", "Noto Sans Odia", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-odia: "Noto Sans Odia", "Noto Sans Devanagari", "Noto Sans", system-ui, sans-serif;
   --radius: 0.75rem;
 }
 
@@ -49,7 +49,6 @@
   to { transform: translateX(-50%); }
 }
 
-/* Hero flag stage */
 .flag-stage {
   position: relative;
   border-radius: 1rem;
@@ -80,21 +79,26 @@
   z-index: 2;
 }
 
-/* Fade / rise */
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0; transform: translateY(22px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.anim-fade-up {
-  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(28px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
-.anim-delay-1 { animation-delay: 0.08s; }
-.anim-delay-2 { animation-delay: 0.16s; }
-.anim-delay-3 { animation-delay: 0.24s; }
-.anim-delay-4 { animation-delay: 0.32s; }
-.anim-delay-5 { animation-delay: 0.4s; }
+.anim-fade-up {
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-enter {
+  animation: heroIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-delay-1 { animation-delay: 0.1s; }
+.anim-delay-2 { animation-delay: 0.2s; }
+.anim-delay-3 { animation-delay: 0.32s; }
+.anim-delay-4 { animation-delay: 0.44s; }
+.anim-delay-5 { animation-delay: 0.56s; }
 
-/* Glass cards */
 .glass-card {
   background: rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(14px);
@@ -121,4 +125,8 @@
   background: rgba(25, 25, 25, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+}
+
+.menu-sheet {
+  max-height: 75vh;
 }
