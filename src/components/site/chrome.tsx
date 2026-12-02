@@ -1,14 +1,14 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Menu, Search, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { joinLinks, nav } from "@/data/site";
 
 export function FlagMark({ className = "h-10 w-14" }: { className?: string }) {
   return (
     <svg viewBox="0 0 140 90" className={className} aria-hidden>
       <rect width="140" height="90" fill="#d50000" />
-      <rect width="36" height="90" fill="#fff" />
+      <rect width="36" height="90" fill="#ffffff" />
       <polygon points="18,10 21.2,18.4 30,18.8 23.2,24.4 25.6,33 18,28.2 10.4,33 12.8,24.4 6,18.8 14.8,18.4" fill="#d50000" />
       <text x="18" y="48" textAnchor="middle" fill="#101010" fontSize="7" fontFamily="Georgia, serif" fontWeight="700">A</text>
       <text x="18" y="58" textAnchor="middle" fill="#101010" fontSize="7" fontFamily="Georgia, serif" fontWeight="700">I</text>
@@ -18,31 +18,130 @@ export function FlagMark({ className = "h-10 w-14" }: { className?: string }) {
   );
 }
 
+/** Real AISF colours only: red field, white hoist, red star, black AISF. Cloth wave via canvas mesh. */
 export function WavingFlag() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const reduced = useRef(false);
+
+  useEffect(() => {
+    reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const W = 640;
+    const H = 360;
+    canvas.width = W;
+    canvas.height = H;
+
+    const cols = 28;
+    const rows = 16;
+    let t = 0;
+    let raf = 0;
+
+    function drawStar(cx: number, cy: number, r: number, color: string) {
+      ctx!.beginPath();
+      for (let i = 0; i < 5; i++) {
+        const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+        const b = a + Math.PI / 5;
+        const x1 = cx + Math.cos(a) * r;
+        const y1 = cy + Math.sin(a) * r;
+        const x2 = cx + Math.cos(b) * (r * 0.4);
+        const y2 = cy + Math.sin(b) * (r * 0.4);
+        if (i === 0) ctx!.moveTo(x1, y1);
+        else ctx!.lineTo(x1, y1);
+        ctx!.lineTo(x2, y2);
+      }
+      ctx!.closePath();
+      ctx!.fillStyle = color;
+      ctx!.fill();
+    }
+
+    function paint() {
+      t += reduced.current ? 0 : 0.045;
+      ctx!.clearRect(0, 0, W, H);
+
+      const marginX = 28;
+      const marginY = 28;
+      const flagW = W - marginX - 20;
+      const flagH = H - marginY * 2;
+      const hoistW = flagW * 0.22;
+
+      // Draw as vertical strips with progressive wave (cloth feel)
+      const strips = 48;
+      for (let s = 0; s < strips; s++) {
+        const u = s / (strips - 1);
+        const x0 = marginX + u * flagW;
+        const amp = 10 + u * 22;
+        const phase = t * 2.2 + u * 4.2;
+        const wave = Math.sin(phase) * amp;
+        const wave2 = Math.sin(phase * 1.7 + 0.8) * (amp * 0.35);
+        const x = x0 + wave * 0.15;
+
+        // Colour: solid white hoist, solid red field — no gradient fake colours
+        const isHoist = x0 - marginX < hoistW;
+        ctx!.fillStyle = isHoist ? "#ffffff" : "#d50000";
+
+        const stripW = flagW / strips + 1.2;
+        ctx!.beginPath();
+        ctx!.moveTo(x, marginY + wave2 * 0.2);
+        ctx!.lineTo(x + stripW, marginY + wave2 * 0.2);
+        ctx!.lineTo(x + stripW + wave * 0.08, marginY + flagH + wave2 * 0.35);
+        ctx!.lineTo(x + wave * 0.08, marginY + flagH + wave2 * 0.35);
+        ctx!.closePath();
+        ctx!.fill();
+
+        // Soft cloth shade only on red (darken slightly in troughs)
+        if (!isHoist) {
+          const shade = 0.08 + 0.12 * (0.5 + 0.5 * Math.sin(phase + 1));
+          ctx!.fillStyle = `rgba(0,0,0,${shade})`;
+          ctx!.fill();
+        }
+      }
+
+      // Star + AISF on hoist — follow mild wave of hoist centre
+      const hoistCentreX = marginX + hoistW * 0.5;
+      const hoistPhase = t * 2.2 + 0.15 * 4.2;
+      const hoistWave = Math.sin(hoistPhase) * 4;
+      const sx = hoistCentreX + hoistWave * 0.3;
+      const sy = marginY + flagH * 0.18;
+      drawStar(sx, sy, 22, "#d50000");
+
+      ctx!.fillStyle = "#101010";
+      ctx!.font = "bold 22px Georgia, serif";
+      ctx!.textAlign = "center";
+      const letters = ["A", "I", "S", "F"];
+      letters.forEach((ch, i) => {
+        const ly = marginY + flagH * 0.42 + i * 28 + Math.sin(hoistPhase + i * 0.2) * 1.5;
+        ctx!.fillText(ch, sx, ly);
+      });
+
+      // Soft ground shadow under free end
+      ctx!.fillStyle = "rgba(0,0,0,0.18)";
+      ctx!.beginPath();
+      ctx!.ellipse(marginX + flagW * 0.72, H - 18, flagW * 0.28, 10, 0, 0, Math.PI * 2);
+      ctx!.fill();
+
+      raf = requestAnimationFrame(paint);
+    }
+
+    paint();
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   return (
-    <div className="relative mx-auto w-full max-w-xl">
-      <div className="flag-cloth origin-left shadow-2xl" style={{ filter: "drop-shadow(12px 18px 18px rgba(0,0,0,.45))" }}>
-        <svg viewBox="0 0 640 400" className="w-full" role="img" aria-label="AISF ପତାକା">
-          <defs>
-            <linearGradient id="cloth" x1="0" x2="1">
-              <stop offset="0" stopColor="#fff" />
-              <stop offset="0.18" stopColor="#f2f2f2" />
-              <stop offset="0.22" stopColor="#c40000" />
-              <stop offset="0.55" stopColor="#d50000" />
-              <stop offset="1" stopColor="#8e0000" />
-            </linearGradient>
-          </defs>
-          <rect width="640" height="400" fill="url(#cloth)" />
-          <rect width="150" height="400" fill="#f7f7f7" />
-          <polygon points="75,36 90,78 136,80 100,108 114,154 75,128 36,154 50,108 14,80 60,78" fill="#d50000" />
-          {["A", "I", "S", "F"].map((ch, i) => (
-            <text key={ch} x="75" y={200 + i * 36} textAnchor="middle" fontSize="28" fontFamily="Georgia, serif" fontWeight="700" fill="#101010">{ch}</text>
-          ))}
-          <path className="fold" d="M220 0 C260 80 200 140 240 200 C280 260 210 320 250 400 L640 400 L640 0 Z" fill="#000" opacity="0.18" />
-          <path className="fold" d="M360 0 C400 90 340 160 390 230 C430 290 360 340 400 400 L520 400 L500 0 Z" fill="#fff" opacity="0.08" />
-        </svg>
-      </div>
-      <p className="mt-3 text-center text-sm text-white/70">ଲାଲ କ୍ଷେତ୍ର · ଧଳା hoist ପଟି · ଲାଲ ତାରା · AISF</p>
+    <div className="flag-stage anim-fade-up anim-delay-2 relative mx-auto w-full max-w-xl p-3 sm:p-4">
+      <div className="flag-pole" aria-hidden />
+      <canvas
+        ref={canvasRef}
+        className="flag-wave-canvas"
+        role="img"
+        aria-label="AISF ପତାକା — ଲାଲ କ୍ଷେତ୍ର, ଧଳା hoist, ଲାଲ ତାରା"
+      />
+      <p className="mt-2 text-center text-xs tracking-wide text-white/55">
+        ଲାଲ କ୍ଷେତ୍ର · ଧଳା hoist · ଲାଲ ତାରା · AISF
+      </p>
     </div>
   );
 }
@@ -59,7 +158,7 @@ export function Header() {
   }, [q]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-charcoal text-white">
+    <header className="sticky top-0 z-40 border-b border-white/10 glass-nav text-white">
       <div className="bg-primary text-white">
         <div className="overflow-hidden">
           <div className="ticker-track py-1.5 text-sm">
@@ -83,9 +182,9 @@ export function Header() {
           {nav.map((g) => (
             <div key={g.label} className="group relative">
               <button className="px-2 py-2 text-sm text-white/85" type="button">{g.label}</button>
-              <div className="invisible absolute left-0 top-full z-50 min-w-56 border border-white/10 bg-charcoal p-2 opacity-0 shadow-xl transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <div className="invisible absolute left-0 top-full z-50 min-w-56 rounded-lg border border-white/10 bg-charcoal/95 p-2 opacity-0 shadow-xl backdrop-blur-md transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                 {g.items.map((item) => (
-                  <Link key={item.to} to={item.to} className={`block px-3 py-2 text-sm hover:bg-white/10 ${path === item.to ? "text-primary" : ""}`}>
+                  <Link key={item.to} to={item.to} className={`block rounded-md px-3 py-2 text-sm hover:bg-white/10 ${path === item.to ? "text-primary" : ""}`}>
                     {item.label}
                   </Link>
                 ))}
@@ -96,7 +195,7 @@ export function Header() {
         <button type="button" className="ml-auto grid h-11 w-11 place-items-center lg:ml-2" aria-label="Search" onClick={() => setSearchOpen((v) => !v)}>
           <Search size={18} />
         </button>
-        <Link to="/join" className="hidden bg-primary px-3 py-2 text-sm font-semibold lg:inline">Join AISF</Link>
+        <Link to="/join" className="hidden rounded-md bg-primary px-3 py-2 text-sm font-semibold lg:inline">Join AISF</Link>
         <button type="button" className="grid h-11 w-11 place-items-center lg:hidden" aria-label="ମେନୁ" onClick={() => setOpen(true)}>
           <Menu />
         </button>
@@ -105,7 +204,7 @@ export function Header() {
         <div className="border-t border-white/10 px-4 py-3">
           <label className="mx-auto block max-w-6xl text-sm">
             ପୃଷ୍ଠା ଖୋଜନ୍ତୁ
-            <input value={q} onChange={(e) => setQ(e.target.value)} className="mt-1 w-full bg-white px-3 py-2 text-ink" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} className="mt-1 w-full rounded-md bg-white px-3 py-2 text-ink" />
           </label>
           <ul className="mx-auto max-w-6xl">
             {results.map((r) => (
@@ -115,7 +214,7 @@ export function Header() {
         </div>
       )}
       {open && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-charcoal text-white lg:hidden">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-charcoal/95 text-white backdrop-blur-md lg:hidden">
           <div className="flex items-center justify-between px-4 py-3">
             <span className="font-semibold">ମେନୁ</span>
             <button type="button" className="grid h-11 w-11 place-items-center" aria-label="ବନ୍ଦ" onClick={() => setOpen(false)}><X /></button>
@@ -190,7 +289,7 @@ export function Page({
 }) {
   return (
     <Shell>
-      <main className="mx-auto max-w-3xl px-4 py-10">
+      <main className="mx-auto max-w-3xl px-4 py-10 anim-fade-up">
         {kicker && <p className="text-xs tracking-[0.2em] text-deep">{kicker}</p>}
         <h1 className="mt-2 text-3xl font-semibold leading-tight sm:text-4xl">{title}</h1>
         <p className="mt-4 text-lg text-muted">{lede}</p>
