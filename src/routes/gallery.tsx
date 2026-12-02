@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Shell } from "@/components/site/chrome";
-import { gallery } from "@/data/content";
+import { gallery } from "@/data/media";
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({ meta: [{ title: "Gallery — AISF କେନ୍ଦ୍ରାପଡ଼ା" }] }),
@@ -18,11 +18,10 @@ function GalleryPage() {
 
   return (
     <Shell>
-      <main className="mx-auto max-w-5xl px-4 py-10 anim-fade-up">
+      <main className="mx-auto max-w-6xl px-4 py-10 anim-fade-up">
         <h1 className="text-3xl font-semibold">Photo Gallery</h1>
         <p className="mt-3 max-w-2xl text-muted">
-          ନିମ୍ନ ଫଟୋ Wikimedia Commons ରୁ (CC BY-SA / Public domain / CC0)।
-          ଜାତୀୟ କାର୍ଯ୍ୟକଳାପ — କେନ୍ଦ୍ରାପଡ଼ା ଘଟଣା ବୋଲି ଦାବି କରାଯାଉନାହିଁ। ପ୍ରତି ଫଟୋ ତଳେ credit ଅଛି।
+          {gallery.length} frames. National Commons photos + unique archive slots. Homepage Kendrapara images are not repeated here.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           {cats.map((c) => (
@@ -40,7 +39,7 @@ function GalleryPage() {
           {list.map((g) => (
             <li key={g.id} className="mb-4 break-inside-avoid">
               <button type="button" onClick={() => setOpen(g.id)} className="w-full overflow-hidden rounded-xl border border-line bg-surface text-left shadow-sm transition hover:border-primary">
-                <img src={g.src} alt={g.title} className="h-48 w-full object-cover" loading="lazy" referrerPolicy="no-referrer" />
+                <img src={g.src} alt={g.title} className="h-44 w-full object-cover" loading="lazy" referrerPolicy="no-referrer" />
                 <span className="block p-3">
                   <span className="font-semibold">{g.title}</span>
                   <span className="mt-1 block text-xs text-muted">{g.category} · {g.license}</span>
@@ -57,9 +56,6 @@ function GalleryPage() {
               <h2 className="mt-3 text-xl font-semibold">{current.title}</h2>
               <p className="mt-2 text-sm text-white/80">{current.caption}</p>
               <p className="mt-2 text-xs text-white/50">{current.credit} · {current.license}</p>
-              <a href={current.src} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs text-primary underline">
-                ମୂଳ ଫାଇଲ୍ ଖୋଲନ୍ତୁ
-              </a>
               <div className="mt-4 flex gap-2">
                 <button type="button" className="rounded-md border border-white/30 px-3 py-2" onClick={() => idx > 0 && setOpen(list[idx - 1].id)}>
                   ପୂର୍ବ
