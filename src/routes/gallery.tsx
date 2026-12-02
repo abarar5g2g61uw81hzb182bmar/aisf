@@ -15,37 +15,61 @@ function GalleryPage() {
   const list = useMemo(() => gallery.filter((g) => cat === "ସବୁ" || g.category === cat), [cat]);
   const current = gallery.find((g) => g.id === open);
   const idx = current ? list.findIndex((g) => g.id === current.id) : -1;
+
   return (
     <Shell>
-      <main className="mx-auto max-w-5xl px-4 py-10">
+      <main className="mx-auto max-w-5xl px-4 py-10 anim-fade-up">
         <h1 className="text-3xl font-semibold">Photo Gallery</h1>
-        <p className="mt-3 max-w-2xl text-muted">ଯାଞ୍ଚ ହୋଇଥିବା କାର୍ଯ୍ୟକ୍ରମ ଫଟୋ ନଥିବାରୁ ଏଠାରେ ପତାକା ଓ ପ୍ରତୀକ ପ୍ଲେଟ ଅଛି। ଅସମ୍ପର୍କିତ ଷ୍ଟକ ଫଟୋ ବ୍ୟବହାର ହୋଇନାହିଁ।</p>
+        <p className="mt-3 max-w-2xl text-muted">
+          ନିମ୍ନ ଫଟୋ Wikimedia Commons ରୁ (CC BY-SA / Public domain / CC0)।
+          ଜାତୀୟ କାର୍ଯ୍ୟକଳାପ — କେନ୍ଦ୍ରାପଡ଼ା ଘଟଣା ବୋଲି ଦାବି କରାଯାଉନାହିଁ। ପ୍ରତି ଫଟୋ ତଳେ credit ଅଛି।
+        </p>
         <div className="mt-4 flex flex-wrap gap-2">
           {cats.map((c) => (
-            <button key={c} type="button" onClick={() => setCat(c)} className={`px-3 py-2 text-sm ${cat === c ? "bg-primary text-white" : "bg-surface border border-line"}`}>{c}</button>
+            <button
+              key={c}
+              type="button"
+              onClick={() => setCat(c)}
+              className={`rounded-md px-3 py-2 text-sm ${cat === c ? "bg-primary text-white" : "border border-line bg-surface"}`}
+            >
+              {c}
+            </button>
           ))}
         </div>
-        <ul className="mt-6 columns-1 gap-3 sm:columns-2 lg:columns-3">
+        <ul className="mt-6 columns-1 gap-4 sm:columns-2 lg:columns-3">
           {list.map((g) => (
-            <li key={g.id} className="mb-3 break-inside-avoid">
-              <button type="button" onClick={() => setOpen(g.id)} className="w-full text-left">
-                <div className="flex h-40 items-end p-4 text-white" style={{ background: g.tone }}>
+            <li key={g.id} className="mb-4 break-inside-avoid">
+              <button type="button" onClick={() => setOpen(g.id)} className="w-full overflow-hidden rounded-xl border border-line bg-surface text-left shadow-sm transition hover:border-primary">
+                <img src={g.src} alt={g.title} className="h-48 w-full object-cover" loading="lazy" referrerPolicy="no-referrer" />
+                <span className="block p-3">
                   <span className="font-semibold">{g.title}</span>
-                </div>
-                <span className="mt-1 block text-xs text-muted">{g.category} · {g.year}</span>
+                  <span className="mt-1 block text-xs text-muted">{g.category} · {g.license}</span>
+                </span>
               </button>
             </li>
           ))}
         </ul>
+
         {current && (
           <div className="fixed inset-0 z-50 grid place-items-center bg-charcoal/90 p-4" role="dialog" aria-modal>
-            <div className="w-full max-w-lg bg-charcoal p-4 text-white">
-              <div className="flex h-64 items-end p-6 text-3xl font-semibold" style={{ background: current.tone }}>{current.title}</div>
-              <p className="mt-3 text-sm">{current.caption}</p>
+            <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl bg-charcoal p-4 text-white">
+              <img src={current.src} alt={current.title} className="max-h-[55vh] w-full rounded-lg object-contain" referrerPolicy="no-referrer" />
+              <h2 className="mt-3 text-xl font-semibold">{current.title}</h2>
+              <p className="mt-2 text-sm text-white/80">{current.caption}</p>
+              <p className="mt-2 text-xs text-white/50">{current.credit} · {current.license}</p>
+              <a href={current.src} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs text-primary underline">
+                ମୂଳ ଫାଇଲ୍ ଖୋଲନ୍ତୁ
+              </a>
               <div className="mt-4 flex gap-2">
-                <button type="button" className="border border-white/30 px-3 py-2" onClick={() => idx > 0 && setOpen(list[idx - 1].id)}>ପୂର୍ବ</button>
-                <button type="button" className="border border-white/30 px-3 py-2" onClick={() => idx < list.length - 1 && setOpen(list[idx + 1].id)}>ପର</button>
-                <button type="button" className="ml-auto bg-primary px-3 py-2" onClick={() => setOpen(null)}>ବନ୍ଦ</button>
+                <button type="button" className="rounded-md border border-white/30 px-3 py-2" onClick={() => idx > 0 && setOpen(list[idx - 1].id)}>
+                  ପୂର୍ବ
+                </button>
+                <button type="button" className="rounded-md border border-white/30 px-3 py-2" onClick={() => idx < list.length - 1 && setOpen(list[idx + 1].id)}>
+                  ପର
+                </button>
+                <button type="button" className="ml-auto rounded-md bg-primary px-3 py-2" onClick={() => setOpen(null)}>
+                  ବନ୍ଦ
+                </button>
               </div>
             </div>
           </div>
