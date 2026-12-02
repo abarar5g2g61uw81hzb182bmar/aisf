@@ -7,6 +7,7 @@ export type Article = {
   excerpt: string;
   body: string[];
   verified: boolean;
+  image?: string;
 };
 
 export const news: Article[] = [
@@ -23,6 +24,7 @@ export const news: Article[] = [
       "ଏହି ପୃଷ୍ଠା ଜାତୀୟ ଇତିହାସ କହେ। କେନ୍ଦ୍ରାପଡ଼ା ଜିଲ୍ଲା ସ୍ତରର ତାରିଖ ଓ ନାମ ଯେଉଁଠି ଅଧିକୃତ ସୂତ୍ରରୁ ଯାଞ୍ଚ ହୋଇନାହିଁ, ସେଠାରେ ଆମେ କଳ୍ପନା ଲେଖୁନାହୁଁ।",
     ],
     verified: true,
+    image: "https://upload.wikimedia.org/wikipedia/commons/1/12/AISF_Flag.svg",
   },
   {
     slug: "study-and-struggle",
@@ -36,6 +38,7 @@ export const news: Article[] = [
       "କେନ୍ଦ୍ରାପଡ଼ା ଜିଲ୍ଲାର Website ଏହି ଆହ୍ୱାନକୁ ସ୍ଥାନୀୟ ଭାଷାରେ ରଖେ — ଓଡ଼ିଆ ପ୍ରଥମ, ଆବଶ୍ୟକ English ଶବ୍ଦ ଯେପରି Notice, Committee, Membership ସେପରି ରହିବ।",
     ],
     verified: true,
+    image: "https://upload.wikimedia.org/wikipedia/commons/5/56/Aisf_national_conference.jpg",
   },
   {
     slug: "kendrapara-note",
@@ -101,8 +104,10 @@ export type EventItem = {
   title: string;
   date: string;
   place: string;
-  kind: "Note" | "Historical";
+  kind: "Note" | "Historical" | "National";
   summary: string;
+  image?: string;
+  source?: string;
 };
 
 export const events: EventItem[] = [
@@ -113,14 +118,56 @@ export const events: EventItem[] = [
     place: "Lucknow",
     kind: "Historical",
     summary: "ସାର୍ବଜନୀନ ଇତିହାସ ଅନୁସାରେ ପ୍ରତିଷ୍ଠା ତାରିଖ। ଏହା କେନ୍ଦ୍ରାପଡ଼ାର ଏକ ନିଶ୍ଚିତ କାର୍ଯ୍ୟକ୍ରମ ନୁହେଁ।",
+    image: "https://upload.wikimedia.org/wikipedia/commons/1/12/AISF_Flag.svg",
+    source: "Wikimedia Commons / Wikipedia",
+  },
+  {
+    id: "national-conference",
+    title: "AISF National Conference — ସାର୍ବଜନୀନ ଫଟୋ",
+    date: "—",
+    place: "India",
+    kind: "National",
+    summary: "Wikimedia Commons ରେ ଥିବା AISF national conference ଫଟୋ। କେନ୍ଦ୍ରାପଡ଼ା ଘଟଣା ବୋଲି ଦାବି କରାଯାଉନାହିଁ।",
+    image: "https://upload.wikimedia.org/wikipedia/commons/5/56/Aisf_national_conference.jpg",
+    source: "Wikimedia Commons (Public domain)",
+  },
+  {
+    id: "long-march",
+    title: "AISF–AIYF Long March — Vaikom–Kottayam",
+    date: "—",
+    place: "Kerala",
+    kind: "National",
+    summary: "Commons ରେ ନଥିଭୁକ୍ତ ଲଙ୍ଗ ମାର୍ଚ୍ଚ ଫଟୋ। ଜାତୀୟ କାର୍ଯ୍ୟକଳାପର ଉଦାହରଣ।",
+    image: "https://upload.wikimedia.org/wikipedia/commons/6/69/Aisf_aiyf_long_march_vaikom_kottayam.jpg",
+    source: "Wikimedia Commons (CC BY-SA 4.0)",
+  },
+  {
+    id: "azadi-samgamam",
+    title: "AISF Azadi Samgamam",
+    date: "—",
+    place: "India",
+    kind: "National",
+    summary: "Azadi Samgamam କାର୍ଯ୍ୟକ୍ରମର Commons ଫଟୋ। ସ୍ରୋତ ଓ ଲାଇସେନ୍ସ ଗ୍ୟାଲେରୀରେ।",
+    image: "https://upload.wikimedia.org/wikipedia/commons/1/1d/Aisf_azadi_samgamam.jpg",
+    source: "Wikimedia Commons (CC BY-SA 4.0)",
+  },
+  {
+    id: "tkm-election",
+    title: "TKM College Students' Union — AISF win",
+    date: "—",
+    place: "Kerala",
+    kind: "National",
+    summary: "କଲେଜ ୟୁନିଅନ ନିର୍ବାଚନ ସମ୍ପର୍କୀୟ Commons ଫଟୋ। କେନ୍ଦ୍ରାପଡ଼ା ଘଟଣା ନୁହେଁ।",
+    image: "https://upload.wikimedia.org/wikipedia/commons/6/61/Aisf_win_in_Tkm_college_students_union_election_.jpg",
+    source: "Wikimedia Commons (CC BY-SA 4.0)",
   },
   {
     id: "calendar-empty",
-    title: "ଆଗାମୀ ଜିଲ୍ଲା କାର୍ଯ୍ୟକ୍ରମ — ଖାଲି",
+    title: "ଆଗାମୀ କେନ୍ଦ୍ରାପଡ଼ା କାର୍ଯ୍ୟକ୍ରମ — ଖାଲି",
     date: "2026-12-15",
     place: "Kendrapara",
     kind: "Note",
-    summary: "ଅଧିକୃତ ତାରିଖ ନମିଳିବା ଯାଏଁ କାଳ୍ପନିକ Event ଯୋଡ଼ାଯାଇନାହିଁ। Calendar ରେ କେବଳ ଚିହ୍ନିତ ନୋଟ ଦେଖାଯାଏ।",
+    summary: "ଅଧିକୃତ ତାରିଖ ନମିଳିବା ଯାଏଁ କାଳ୍ପନିକ ଜିଲ୍ଲା Event ଯୋଡ଼ାଯାଇନାହିଁ।",
   },
 ];
 
@@ -130,21 +177,108 @@ export type GalleryItem = {
   category: string;
   year: string;
   caption: string;
-  tone: string;
+  src: string;
+  license: string;
+  credit: string;
 };
 
-/** Graphic plates, not photographs of real events. */
+/** Real photos from Wikimedia Commons (CC / PD). Not Kendrapara-specific unless stated. */
 export const gallery: GalleryItem[] = [
-  { id: "g1", title: "ଲାଲ ପତାକା", category: "Organisation", year: "—", caption: "AISF ପତାକା ଅନୁସାରେ ତିଆରି ଗ୍ରାଫିକ୍। ଫଟୋ ନୁହେଁ।", tone: "#d50000" },
-  { id: "g2", title: "ଧଳା ପଟି ଓ ତାରା", category: "Organisation", year: "—", caption: "Hoist ପଟେ ଧଳା ପଟି, ଉପରେ ଲାଲ ତାରା।", tone: "#f4f4f4" },
-  { id: "g3", title: "Study", category: "Student Activities", year: "—", caption: "ଅଧ୍ୟୟନ ପ୍ରତୀକ। କୌଣସି ବାସ୍ତବ ସଭାର ଫଟୋ ନୁହେଁ।", tone: "#191919" },
-  { id: "g4", title: "Struggle", category: "Awareness Campaigns", year: "—", caption: "ଅଧିକାର ପାଇଁ ସଂଗଠନର ପ୍ରତୀକ ପ୍ଲେଟ।", tone: "#a90000" },
-  { id: "g5", title: "କେନ୍ଦ୍ରାପଡ଼ା", category: "Public Programmes", year: "—", caption: "ଜିଲ୍ଲା ନାମ ପ୍ଲେଟ। କାର୍ଯ୍ୟକ୍ରମ ଫଟୋ ଯୋଡ଼ାଯାଇନାହିଁ।", tone: "#3a2a28" },
-  { id: "g6", title: "Archive", category: "Historical Photos", year: "1936", caption: "୧୯୩୬ ସ୍ମାରକ ପ୍ଲେଟ। ଐତିହାସିକ ଫଟୋ ଏଠାରେ ନାହିଁ।", tone: "#101010" },
+  {
+    id: "g-flag",
+    title: "AISF Flag",
+    category: "Organisation",
+    year: "—",
+    caption: "ସାର୍ବଜନୀନ AISF ପତାକା (ଧଳା hoist, ଲାଲ ତାରା, ଲାଲ କ୍ଷେତ୍ର)।",
+    src: "https://upload.wikimedia.org/wikipedia/commons/1/12/AISF_Flag.svg",
+    license: "CC0",
+    credit: "Wikimedia Commons — AISF Flag.svg",
+  },
+  {
+    id: "g-conference",
+    title: "National Conference",
+    category: "Events",
+    year: "—",
+    caption: "AISF national conference — Commons ଫଟୋ।",
+    src: "https://upload.wikimedia.org/wikipedia/commons/5/56/Aisf_national_conference.jpg",
+    license: "Public domain",
+    credit: "Wikimedia Commons — Aisf national conference.jpg",
+  },
+  {
+    id: "g-long-march",
+    title: "Long March (Vaikom–Kottayam)",
+    category: "Campaigns",
+    year: "—",
+    caption: "AISF–AIYF long march, Kerala।",
+    src: "https://upload.wikimedia.org/wikipedia/commons/6/69/Aisf_aiyf_long_march_vaikom_kottayam.jpg",
+    license: "CC BY-SA 4.0",
+    credit: "Wikimedia Commons — Aisf aiyf long march vaikom kottayam.jpg",
+  },
+  {
+    id: "g-azadi",
+    title: "Azadi Samgamam",
+    category: "Public Programmes",
+    year: "—",
+    caption: "AISF Azadi Samgamam କାର୍ଯ୍ୟକ୍ରମ।",
+    src: "https://upload.wikimedia.org/wikipedia/commons/1/1d/Aisf_azadi_samgamam.jpg",
+    license: "CC BY-SA 4.0",
+    credit: "Wikimedia Commons — Aisf azadi samgamam.jpg",
+  },
+  {
+    id: "g-tkm",
+    title: "TKM College Union",
+    category: "Student Activities",
+    year: "—",
+    caption: "TKM College students' union — AISF win (Commons)।",
+    src: "https://upload.wikimedia.org/wikipedia/commons/6/61/Aisf_win_in_Tkm_college_students_union_election_.jpg",
+    license: "CC BY-SA 4.0",
+    credit: "Wikimedia Commons — Aisf win in Tkm college…",
+  },
+];
+
+export type VideoItem = {
+  id: string;
+  title: string;
+  youtubeId: string;
+  channel: string;
+  note: string;
+};
+
+/** Public YouTube embeds — Student Action / AISF-related educational uploads. */
+export const videos: VideoItem[] = [
+  {
+    id: "v1",
+    title: "UGC March | AISF at UGC headquarters",
+    youtubeId: "5_t6Tc-LCaQ",
+    channel: "Student Action",
+    note: "ଜାତୀୟ କାର୍ଯ୍ୟକଳାପ — YouTube ଏମ୍ବେଡ୍। କେନ୍ଦ୍ରାପଡ଼ା ଘଟଣା ନୁହେଁ।",
+  },
+  {
+    id: "v2",
+    title: "1946 Royal Indian Navy Uprising & AISF",
+    youtubeId: "LDP_mqq8yVQ",
+    channel: "Student Action",
+    note: "ଐତିହାସିକ ବ୍ୟାଖ୍ୟା ଭିଡିଓ।",
+  },
+  {
+    id: "v3",
+    title: "Beware JNU admin | AISF campus note",
+    youtubeId: "AtS2h7kwNjY",
+    channel: "Student Action",
+    note: "Campus democracy ସମ୍ପର୍କୀୟ କ୍ଲିପ୍।",
+  },
+  {
+    id: "v4",
+    title: "NEP 2020 & Three Language Policy",
+    youtubeId: "GjeOrMgvNIg",
+    channel: "Student Action",
+    note: "ଶିକ୍ଷା ନୀତି ଆଲୋଚନା।",
+  },
 ];
 
 export const faqs = [
-  { q: "ଏହି Website କ'ଣ?", a: "AISF Kendrapara ପାଇଁ ଏକ ଓଡ଼ିଆ-ପ୍ରଥମ ସରକାରୀ ଶୈଳୀର ଡିଜିଟାଲ ମୁଖପୃଷ୍ଠା। ଏହା ଏବେ frontend preview।" },
+  { q: "ଏହି Website କ'ଣ?", a: "AISF Kendrapara ପାଇଁ ଏକ ଓଡ଼ିଆ-ପ୍ରଥମ ଡିଜିଟାଲ ମୁଖପୃଷ୍ଠା। ଏହା ଏବେ frontend preview।" },
+  { q: "ଫଟୋ କେଉଁଠୁ?", a: "Gallery ର ଅଧିକାଂଶ ଫଟୋ Wikimedia Commons (CC BY-SA / Public domain / CC0) ରୁ। ପ୍ରତି ଫଟୋ ତଳେ credit ଅଛି।" },
   { q: "ଫର୍ମ ଭରିଲେ ସଦସ୍ୟତା ହୋଇଯିବ କି?", a: "ନା। ଫର୍ମ କେବଳ ପ୍ରଦର୍ଶନ। ଆବେଦନ କେଉଁଠି ପହଞ୍ଚେ ନାହିଁ।" },
   { q: "Office Bearer ନାମ କାହିଁକି ନାହିଁ?", a: "ଯାଞ୍ଚ ନହୋଇଥିବା ନାମ, ଫୋନ ଓ ଠିକଣା ଲେଖାଯାଏ ନାହିଁ।" },
   { q: "Confidential Notice କେଉଁଠି?", a: "ସାର୍ବଜନୀନ ପୃଷ୍ଠାରେ ଗୋପନୀୟ ଦଲିଲ ରଖାଯାଏ ନାହିଁ।" },
@@ -153,5 +287,12 @@ export const faqs = [
 export const milestones = [
   { year: "1936", text: "୧୨ ଅଗଷ୍ଟ, Lucknow ରେ AISF ପ୍ରତିଷ୍ଠା।" },
   { year: "1942", text: "ସ୍ୱାଧୀନତା ଆନ୍ଦୋଳନରେ ଛାତ୍ର ଅଂଶଗ୍ରହଣ — ସାର୍ବଜନୀନ ଇତିହାସ।" },
-  { year: "ଆଜି", text: "ଶିକ୍ଷା, ଅଧିକାର ଓ ସମାନ ସୁଯୋଗ — Study and Struggle।" },
+  { year: "1958", text: "National Convention ପରେ motto: Study and Struggle।" },
+  { year: "ଆଜି", text: "ଶିକ୍ଷା, ଅଧିକାର ଓ ସମାନ ସୁଯୋଗ — ଜାତୀୟ ଧାରା ଜାରି।" },
+];
+
+export const homeAbout = [
+  "All India Students' Federation (AISF) ୧୯୩୬ ରୁ ଭାରତର ଛାତ୍ର ଆନ୍ଦୋଳନର ଏକ ମୁଖ୍ୟ ଧାରା। ପ୍ରତିଷ୍ଠା Lucknow ରେ; ପରିଚୟ Study and Struggle।",
+  "ଏହି Website ଜାତୀୟ ଇତିହାସକୁ କେନ୍ଦ୍ରାପଡ଼ା ଜିଲ୍ଲା ପାଇଁ ଓଡ଼ିଆରେ ରଖେ। ଜିଲ୍ଲା Office Bearer, ଫୋନ ଓ କାର୍ଯ୍ୟାଳୟ ଠିକଣା ଯାଞ୍ଚ ପରେ ଯୋଡ଼ାଯିବ।",
+  "ତଳେ ଥିବା ଫଟୋ ଓ ଭିଡିଓ Wikimedia Commons ଓ ସାର୍ବଜନୀନ YouTube ଚ୍ୟାନେଲରୁ। ସେଗୁଡ଼ିକ କେନ୍ଦ୍ରାପଡ଼ାର ନିଜ ଘଟଣା ବୋଲି ଦାବି କରାଯାଉନାହିଁ — ସ୍ରୋତ ସ୍ପଷ୍ଟ ରଖାଯାଇଛି।",
 ];
