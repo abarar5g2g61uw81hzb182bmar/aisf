@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #f4f4f4;
+  --color-surface: #ffffff;
+  --color-ink: #101010;
+  --color-charcoal: #191919;
+  --color-muted: #5c5856;
+  --color-line: #e4e0dc;
+  --color-primary: #d50000;
+  --color-deep: #a90000;
+  --color-paper: #f7f4f1;
+  --font-sans: "Noto Sans", "Noto Sans Odia", system-ui, sans-serif;
+  --font-odia: "Noto Sans Odia", "Noto Sans", system-ui, sans-serif;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-odia);
+    line-height: 1.55;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 42s linear infinite;
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.flag-cloth {
+  transform-origin: left center;
+  animation: wave 4.8s ease-in-out infinite;
+}
+@keyframes wave {
+  0%, 100% { transform: perspective(600px) rotateY(0deg) skewY(0deg); }
+  50% { transform: perspective(600px) rotateY(-8deg) skewY(1.2deg); }
+}
+.fold {
+  animation: fold 3.2s ease-in-out infinite;
+}
+@keyframes fold {
+  0%, 100% { opacity: 0.18; }
+  50% { opacity: 0.42; }
+}
