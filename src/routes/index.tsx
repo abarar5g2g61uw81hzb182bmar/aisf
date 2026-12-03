@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell, WavingFlag } from "@/components/site/chrome";
 import { news } from "@/data/content";
-import { homeMedia, notices, videos } from "@/data/media";
+import { homeMedia, noticeTitle, notices, videos } from "@/data/media";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/")({
@@ -138,7 +138,7 @@ function Home() {
                   <span className="text-xs text-deep">
                     {n.date} · {n.category}
                   </span>
-                  <span className="mt-1 block font-medium">{lang === "en" ? n.titleEn ?? n.title : lang === "hi" ? n.titleHi ?? n.title : n.title}</span>
+                  <span className="mt-1 block font-medium">{noticeTitle(n, lang)}</span>
                 </Link>
               </li>
             ))}
