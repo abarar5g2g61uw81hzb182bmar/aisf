@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Shell } from "@/components/site/chrome";
 import { gallery } from "@/data/media";
+import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({ meta: [{ title: "Gallery — AISF କେନ୍ଦ୍ରାପଡ଼ା" }] }),
@@ -9,20 +10,19 @@ export const Route = createFileRoute("/gallery")({
 });
 
 function GalleryPage() {
-  const [cat, setCat] = useState("ସବୁ");
+  const { t } = useI18n();
+  const [cat, setCat] = useState("ALL");
   const [open, setOpen] = useState<string | null>(null);
-  const cats = ["ସବୁ", ...new Set(gallery.map((g) => g.category))];
-  const list = useMemo(() => gallery.filter((g) => cat === "ସବୁ" || g.category === cat), [cat]);
+  const cats = ["ALL", ...new Set(gallery.map((g) => g.category))];
+  const list = useMemo(() => gallery.filter((g) => cat === "ALL" || g.category === cat), [cat]);
   const current = gallery.find((g) => g.id === open);
   const idx = current ? list.findIndex((g) => g.id === current.id) : -1;
 
   return (
     <Shell>
       <main className="mx-auto max-w-6xl px-4 py-10 anim-fade-up">
-        <h1 className="text-3xl font-semibold">Photo Gallery</h1>
-        <p className="mt-3 max-w-2xl text-muted">
-          {gallery.length} frames. National Commons photos + unique archive slots. Homepage Kendrapara images are not repeated here.
-        </p>
+        <h1 className="text-3xl font-semibold">{t("galleryTitle")}</h1>
+        <p className="mt-3 max-w-2xl text-muted">{t("galleryIntro")}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {cats.map((c) => (
             <button
@@ -58,13 +58,13 @@ function GalleryPage() {
               <p className="mt-2 text-xs text-white/50">{current.credit} · {current.license}</p>
               <div className="mt-4 flex gap-2">
                 <button type="button" className="rounded-md border border-white/30 px-3 py-2" onClick={() => idx > 0 && setOpen(list[idx - 1].id)}>
-                  ପୂର୍ବ
+                  ‹
                 </button>
                 <button type="button" className="rounded-md border border-white/30 px-3 py-2" onClick={() => idx < list.length - 1 && setOpen(list[idx + 1].id)}>
-                  ପର
+                  ›
                 </button>
                 <button type="button" className="ml-auto rounded-md bg-primary px-3 py-2" onClick={() => setOpen(null)}>
-                  ବନ୍ଦ
+                  {t("close")}
                 </button>
               </div>
             </div>
