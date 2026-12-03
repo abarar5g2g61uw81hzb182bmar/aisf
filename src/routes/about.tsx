@@ -1,23 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Page } from "@/components/site/chrome";
-import { pages } from "@/data/pages";
-
+import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/about")({
   head: () => ({ meta: [{ title: "About AISF — AISF କେନ୍ଦ୍ରାପଡ଼ା" }] }),
-  component: () => {
-    const page = pages["about"];
-    return (
-      <Page title={page.title} kicker="AISF କେନ୍ଦ୍ରାପଡ଼ା" lede={page.lede}>
-        {page.paras.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
-        {(page.sections ?? []).map((s) => (
-          <section key={s.h} className="mt-8 border-t border-line pt-6">
-            <h2 className="text-xl font-semibold">{s.h}</h2>
-            {s.p.map((para) => <p key={para.slice(0, 40)} className="mt-2">{para}</p>)}
-          </section>
-        ))}
-        
-      </Page>
-    );
-  },
+  component: AboutPage,
 });
+
+function AboutPage() {
+  const { t } = useI18n();
+  return (
+    <Page title={t("aboutTitle")} lede={t("aboutLede")}>
+      <p>{t("aboutP1")}</p>
+      <p>{t("aboutP2")}</p>
+      <p>{t("aboutP3")}</p>
+    </Page>
+  );
+}
