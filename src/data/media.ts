@@ -119,7 +119,6 @@ const nationalGallery: GalleryItem[] = [
   },
 ];
 
-/** ~100 unique gallery frames (homepage seeds excluded). */
 export const gallery: GalleryItem[] = [
   ...nationalGallery,
   ...Array.from({ length: 95 }, (_, i) => {
@@ -195,12 +194,18 @@ export const videos: VideoItem[] = [
 export type Notice = {
   slug: string;
   title: string;
+  titleHi: string;
+  titleEn: string;
   date: string;
   category: string;
   pinned: boolean;
   status: "Public" | "Sample";
   summary: string;
+  summaryHi: string;
+  summaryEn: string;
   body: string;
+  bodyHi: string;
+  bodyEn: string;
 };
 
 const themes = [
@@ -224,14 +229,39 @@ export const notices: Notice[] = Array.from({ length: 55 }, (_, i) => {
   const cat = themes[n % themes.length];
   const day = (n % 28) + 1;
   const mon = months[n % months.length];
+  const num = String(n).padStart(2, "0");
   return {
     slug: `n-${String(n).padStart(3, "0")}`,
-    title: `Kendrapara student board ${String(n).padStart(2, "0")} — ${cat}`,
+    title: `କେନ୍ଦ୍ରାପଡ଼ା ଛାତ୍ର ବୋର୍ଡ ${num} — ${cat}`,
+    titleHi: `केंद्रापाड़ा छात्र बोर्ड ${num} — ${cat}`,
+    titleEn: `Kendrapara student board ${num} — ${cat}`,
     date: `${mon}-${String(day).padStart(2, "0")}`,
     category: cat,
     pinned: n === 1,
     status: "Sample",
     summary: `ଜିଲ୍ଲା ଛାତ୍ର ସୂଚନା ନମୁନା #${n} (${cat}). Official AISF circular ନୁହେଁ।`,
-    body: `Preview notice only. When the district committee provides signed PDFs they will appear in Downloads. Theme: ${cat}. Public student issues in Kendrapara (scholarships, campus safety, faculty strength, union process) inform this sample board.`,
+    summaryHi: `जिला छात्र सूचना नमूना #${n} (${cat}). Official AISF circular नहीं।`,
+    summaryEn: `District student board sample #${n} (${cat}). Not an official AISF circular.`,
+    body: `Preview notice only. ଜିଲ୍ଲା Committee ସହି ଥିବା PDF ଦେଲେ Downloads ରେ ଯୋଡ଼ାଯିବ। Theme: ${cat}.`,
+    bodyHi: `केवल preview notice। जिला Committee हस्ताक्षरित PDF दे तो Downloads में जुड़ेगा। Theme: ${cat}.`,
+    bodyEn: `Preview notice only. Signed PDFs from the district committee will appear under Downloads. Theme: ${cat}.`,
   };
 });
+
+export function noticeTitle(n: Notice, lang: "or" | "hi" | "en") {
+  if (lang === "hi") return n.titleHi;
+  if (lang === "en") return n.titleEn;
+  return n.title;
+}
+
+export function noticeSummary(n: Notice, lang: "or" | "hi" | "en") {
+  if (lang === "hi") return n.summaryHi;
+  if (lang === "en") return n.summaryEn;
+  return n.summary;
+}
+
+export function noticeBody(n: Notice, lang: "or" | "hi" | "en") {
+  if (lang === "hi") return n.bodyHi;
+  if (lang === "en") return n.bodyEn;
+  return n.body;
+}
